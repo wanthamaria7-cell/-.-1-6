@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ทายเลขกับเด็ก coding - โรงเรียนวันทามารีอา ราชบุรี</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #e0f2fe;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    /* ส่วนหัวด้านบน */
+    .top-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .school-logo {
+      display: block;
+      max-height: 84px;
+      max-width: 220px;
+      width: auto;
+      height: auto;
+      margin: 0 auto 10px;
+      object-fit: contain;
+    }
+    .school-banner {
+      font-size: 30px;
+      font-weight: 800;
+      color: #0284c7;
+      background: #ffffff;
+      padding: 8px 24px;
+      border-radius: 16px;
+      border: 2px solid #bae6fd;
+      display: inline-block;
+    }
+    .event-subtitle {
+      margin-top: 8px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #be185d;
+    }
+
+    /* ส่วนตรงกลาง: สีขาวล้วนเรียบๆ */
+    .card {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 20px;
+      border: 2px solid #bae6fd;
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    h2 {
+      margin: 2px 0 8px;
+      font-size: 24px;
+      color: #db2777;
+    }
+    .hearts-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      min-height: 32px;
+      padding: 4px 8px;
+    }
+    .mc-heart {
+      width: 26px;
+      height: 24px;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .mc-heart.lost {
+      transform: scale(0.92);
+    }
+
+    .display-box {
+      position: relative;
+      font-size: 38px;
+      letter-spacing: 14px;
+      font-weight: 800;
+      background: #ffffff;
+      color: #be185d;
+      border: 2px solid #bae6fd;
+      padding: 14px 14px 22px;
+      border-radius: 12px;
+      margin: 14px 0 16px;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .max-hint {
+      position: absolute;
+      bottom: 5px;
+      left: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: normal;
+      color: #ef4444;
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    button {
+      padding: 13px 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0369a1;
+      background: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: #2563eb;
+      color: #2563eb;
+      background: #eff6ff;
+    }
+
+    button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      border-color: transparent;
+    }
+
+    .btn-clear { color: #db2777; font-size: 18px; }
+    .btn-submit { color: #0284c7; font-size: 18px; }
+    .btn-reset {
+      color: #be185d;
+      width: 100%;
+      margin-top: 10px;
+      font-size: 19px;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-weight: 700;
+      font-size: 22px;
+      min-height: 32px;
+    }
+    .history {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      text-align: left;
+      font-size: 14px;
+      color: #334155;
+    }
+    .history div {
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-header">
+    <img
+      src="https://s.imgz.io/2026/12/15/ab8a069b-8da6-4ca4-88e5-7f938869adaeb6e2d5352c2c3f35.png"
+      alt="โลโก้โรงเรียนวันทามารีอา ราชบุรี"
+      class="school-logo"
+    />
+    <div class="school-banner">โรงเรียนวันทามารีอา ราชบุรี</div>
+    <div class="event-subtitle">ทายเลขกับเด็ก coding</div>
+  </div>
+
+  <div class="card">
+    <h2>ทายเลข 3 หลัก</h2>
+    <div class="hearts-bar" id="heartsBar" aria-label="หัวใจ Minecraft 10 ดวง"></div>
+
+    <div class="display-box">
+      <span id="display">___</span>
+      <span class="max-hint">(สูงสุด 200)</span>
+    </div>
+
+    <div class="keypad" id="keypad">
+      <button type="button" onclick="pressDigit('1')">1</button>
+      <button type="button" onclick="pressDigit('2')">2</button>
+      <button type="button" onclick="pressDigit('3')">3</button>
+      <button type="button" onclick="pressDigit('4')">4</button>
+      <button type="button" onclick="pressDigit('5')">5</button>
+      <button type="button" onclick="pressDigit('6')">6</button>
+      <button type="button" onclick="pressDigit('7')">7</button>
+      <button type="button" onclick="pressDigit('8')">8</button>
+      <button type="button" onclick="pressDigit('9')">9</button>
+      <button type="button" class="btn-clear" onclick="clearInput()">ลบ</button>
+      <button type="button" onclick="pressDigit('0')">0</button>
+      <button type="button" class="btn-submit" onclick="checkGuess()">ทาย</button>
+    </div>
+
+    <div class="status" id="status"></div>
+    <button type="button" class="btn-reset" id="resetBtn" onclick="nextPlayerNow()" style="display:none;">คนต่อไป</button>
+
+    <div class="history" id="history"></div>
+  </div>
+
+  <script>
+    const MAX_ATTEMPTS = 10;
+    let secretCode = "";
+    let currentInput = "";
+    let attemptsUsed = 0;
+    let gameOver = false;
+    let timer1 = null;
+    let timer2 = null;
+
+    const HEART_GRID = [
+      [0,1,1,0,0,0,1,1,0],
+      [1,2,3,1,0,1,2,2,1],
+      [1,3,2,2,1,2,2,2,1],
+      [1,2,2,2,2,2,2,2,1],
+      [0,1,2,2,2,2,2,1,0],
+      [0,0,1,2,2,2,1,0,0],
+      [0,0,0,1,2,1,0,0,0],
+      [0,0,0,0,1,0,0,0,0]
+    ];
+
+    function createMinecraftHeartElement(isBlack) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 9 8");
+      svg.setAttribute("width", "26");
+      svg.setAttribute("height", "24");
+      svg.setAttribute("class", isBlack ? "mc-heart lost" : "mc-heart");
+      svg.setAttribute("aria-hidden", "true");
+
+      const palette = isBlack
+        ? { border: "#09090b", main: "#18181b", highlight: "#3f3f46" }
+        : { border: "#2b0608", main: "#e11d48", highlight: "#fda4af" };
+
+      for (let y = 0; y < HEART_GRID.length; y++) {
+        for (let x = 0; x < HEART_GRID[y].length; x++) {
+          const cell = HEART_GRID[y][x];
+          if (cell === 0) continue;
+
+          const rect = document.createElementNS(ns, "rect");
+          rect.setAttribute("x", String(x));
+          rect.setAttribute("y", String(y));
+          rect.setAttribute("width", "1");
+          rect.setAttribute("height", "1");
+          rect.setAttribute(
+            "fill",
+            cell === 1 ? palette.border : cell === 3 ? palette.highlight : palette.main
+          );
+          svg.appendChild(rect);
+        }
+      }
+
+      return svg;
+    }
+
+    function renderHearts() {
+      const heartsBar = document.getElementById("heartsBar");
+      heartsBar.innerHTML = "";
+      const lostCount = attemptsUsed;
+
+      for (let i = 0; i < MAX_ATTEMPTS; i++) {
+        const isBlack = i >= (MAX_ATTEMPTS - lostCount);
+        heartsBar.appendChild(createMinecraftHeartElement(isBlack));
+      }
+    }
+
+    function clearTimers() {
+      if (timer1) clearTimeout(timer1);
+      if (timer2) clearTimeout(timer2);
+      timer1 = null;
+      timer2 = null;
+    }
+
+    function generateSecret() {
+      const num = Math.floor(Math.random() * 201);
+      return String(num).padStart(3, "0");
+    }
+
+    function updateDisplay() {
+      const padded = currentInput.padEnd(3, "_");
+      document.getElementById("display").textContent = padded;
+    }
+
+    function pressDigit(digit) {
+      if (gameOver) return;
+      if (currentInput.length >= 3) return;
+      currentInput += digit;
+      if (parseInt(currentInput, 10) > 200) {
+        currentInput = "200";
+      }
+      updateDisplay();
+    }
+
+    function clearInput() {
+      if (gameOver) return;
+      currentInput = "";
+      updateDisplay();
+    }
+
+    function setKeypadDisabled(disabled) {
+      const buttons = document.querySelectorAll("#keypad button");
+      buttons.forEach(btn => btn.disabled = disabled);
+    }
+
+    function triggerFailSequence() {
+      gameOver = true;
+      setKeypadDisabled(true);
+      clearTimers();
+
+      const statusEl = document.getElementById("status");
+      statusEl.style.color = "#be185d";
+      statusEl.textContent = "ไม่ผ่าน";
+
+      timer1 = setTimeout(() => {
+        statusEl.style.color = "#0284c7";
+        statusEl.textContent = "เชิญคนต่อไป";
+        document.getElementById("resetBtn").style.display = "block";
+
+        timer2 = setTimeout(() => {
+          initGame();
+        }, 2000);
+      }, 1000);
+    }
+
+    function nextPlayerNow() {
+      clearTimers();
+      initGame();
+    }
+
+    function checkGuess() {
+      if (gameOver) return;
+      if (currentInput.length < 3) {
+        document.getElementById("status").style.color = "#0369a1";
+        document.getElementById("status").textContent = "กรุณากดเลขให้ครบ 3 หลักก่อนครับ";
+        return;
+      }
+
+      const historyEl = document.getElementById("history");
+      const guessNow = currentInput;
+
+      if (guessNow === secretCode) {
+        attemptsUsed += 1;
+        document.getElementById("status").style.color = "#0284c7";
+        document.getElementById("status").textContent = `ผ่าน! เลขคือ ${secretCode} (ทายไป ${attemptsUsed} ครั้ง)`;
+        historyEl.innerHTML += `<div>ครั้งที่ ${attemptsUsed}: <strong>${guessNow}</strong> — ถูกต้อง</div>`;
+        gameOver = true;
+        setKeypadDisabled(true);
+        document.getElementById("resetBtn").style.display = "block";
+        return;
+      }
+
+      attemptsUsed += 1;
+      renderHearts();
+
+      let exactMatch = 0;
+      for (let i = 0; i < 3; i++) {
+        if (guessNow[i] === secretCode[i]) exactMatch++;
+      }
+
+      historyEl.innerHTML += `<div>ครั้งที่ ${attemptsUsed}: <strong>${guessNow}</strong> — ตรงตำแหน่ง ${exactMatch} หลัก</div>`;
+
+      if (attemptsUsed >= MAX_ATTEMPTS) {
+        triggerFailSequence();
+      } else {
+        document.getElementById("status").style.color = "#0369a1";
+        document.getElementById("status").textContent = `ยังไม่ถูก — ตรงตำแหน่ง ${exactMatch} หลัก`;
+        currentInput = "";
+        updateDisplay();
+      }
+    }
+
+    function initGame() {
+      clearTimers();
+      secretCode = generateSecret();
+      currentInput = "";
+      attemptsUsed = 0;
+      gameOver = false;
+
+      renderHearts();
+      document.getElementById("status").style.color = "#0369a1";
+      document.getElementById("status").textContent = "";
+      document.getElementById("history").innerHTML = "";
+      document.getElementById("resetBtn").style.display = "none";
+      setKeypadDisabled(false);
+      updateDisplay();
+    }
+
+    initGame();
+  </script>
+</body>
+</html>
